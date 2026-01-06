@@ -1,0 +1,34 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: sass-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/saas_db
+    username: postgres
+    password: vinay2122@
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+jwt:
+  secret: my-test-jwt-secret-key-should-be-32-chars
+  expires-in: 86400   # 24 hours in seconds
